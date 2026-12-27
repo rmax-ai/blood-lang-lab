@@ -1,0 +1,6 @@
+.moon/cache/
+.moon/docker/
+.moon/*.log
+__pycache__/
+.build/
+.DS_Store

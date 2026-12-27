@@ -1,0 +1,2 @@
+[tools]
+"http:blood" = { version = "0.0.24", url = "https://github.com/anomalyco/blood/releases/download/v0.0.24/blood-0.0.24-macos-arm64.tar.gz", checksum = "sha256:092cfc0b1a1b47b59e237d0ccf419a0c39ccc57e2f88b348fea947490574fac7" }
