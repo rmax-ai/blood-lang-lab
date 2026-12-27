@@ -1,0 +1,37 @@
+namespace app
+
+priv fn valid(s: str, limit: u64) -> bool {
+    !s.is_empty() && s.len() <= limit && !s.contains("\t") && !s.contains("\n") && !s.contains("\r") && !s.contains("\0")
+}
+
+/// Validate the entire journal, retaining only the requested key.
+priv fn replay(log: str, key: str) -> str fails { std.Malformed } {
+    let value = ""
+    if log.is_empty() { return value }
+    if !log.ends_with("\n") || log.contains("\r") { fail std.Malformed { at: 0 } }
+    for line in log.lines() {
+        let f = line.split("\t")
+        if f.len() < 2 || !valid(f[1], 128) { fail std.Malformed { at: 0 } }
+        if f[0] == "P" && f.len() == 3 && valid(f[2], 4096) {
+            if f[1] == key { value = f[2].clone() }
+        } else if f[0] == "D" && f.len() == 2 {
+            if f[1] == key { value = "" }
+        } else { fail std.Malformed { at: 0 } }
+    }
+    value
+}
+
+priv fn append_record(path: str, record: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let fd = std.sys.Fs.open(path, .Append)?
+    std.sys.Fs.write_all(fd, record) catch {
+        e => {
+            std.sys.Fs.close_quiet(move fd)
+            fail e
+        },
+    }
+    std.sys.Fs.close(move fd)?
+}
+
+test "last record wins" {
+    assert replay("P\ta\t1\nP\ta\t2\n", "a")? == "2"
+}

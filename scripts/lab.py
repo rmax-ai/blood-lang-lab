@@ -8,6 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from .findings import publish, registry
 from .fixtures import cases
 from .report import render
 
@@ -122,12 +123,13 @@ def main(mode):
     if mode == "quickcheck":
         return
     rows = [probe(*spec) for spec in PROBES]
+    host = f"{platform.system()} {platform.machine()}"
+    evidence = registry(rows, host, versions[0])
     table = render(rows)
     print(table)
     if mode == "report":
-        host = f"{platform.system()} {platform.machine()}"
         header = f"# Capability matrix\n\n{host} · " + " · ".join(versions)
-        (ROOT / "MATRIX.md").write_text(header + "\n\n" + table, encoding="utf-8")
+        publish(ROOT, header + "\n\n" + table, evidence)
 
 
 if __name__ == "__main__":
