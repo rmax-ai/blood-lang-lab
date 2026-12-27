@@ -1,0 +1,11 @@
+namespace probe
+// Allocation: mutate existing storage under a zero allocation budget.
+@budget(max_heap_allocs: 0)
+priv fn increment(mut data: Vec<u64>) {
+    data[0] += 1
+}
+test "increment in place" {
+    let data: Vec<u64> = [41]
+    increment(mut data)
+    assert data[0] == 42
+}

@@ -1,0 +1,10 @@
+namespace probe
+// Concurrency: consume the linear handle by joining it once.
+test "join scoped task" {
+    provide { std.tasks.PoolTasks } {
+        scope {
+            let task = fork { 42u64 }
+            assert std.tasks.Task.join_ok(move task) == 42
+        }
+    }
+}

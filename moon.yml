@@ -12,10 +12,28 @@ tasks:
     options:
       cache: false
   verify:
+    deps: [kv, findings, eval, ci-contract]
     command: python3 -m scripts.lab verify
     options:
       cache: false
   report:
+    deps: [kv, findings, eval, ci-contract]
     command: python3 -m scripts.lab report
+    options:
+      cache: false
+  kv:
+    command: python3 -m unittest tests.test_kv
+    options:
+      cache: false
+  findings:
+    command: python3 -m unittest tests.test_findings tests.test_probes
+    options:
+      cache: false
+  eval:
+    command: python3 -m unittest tests.test_evaluate
+    options:
+      cache: false
+  ci-contract:
+    command: python3 -m unittest tests.test_ci
     options:
       cache: false

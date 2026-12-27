@@ -1,0 +1,7 @@
+namespace probe
+// Ownership: growth could invalidate a still live view.
+pub fn invalidate(mut data: Vec<u64>) -> u64 {
+    let part = data[0..1]
+    data.push(9)
+    part[0]
+}

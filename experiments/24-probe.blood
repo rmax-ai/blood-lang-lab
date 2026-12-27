@@ -1,0 +1,6 @@
+namespace probe
+// Allocation: creating a slice requires an arena provider.
+pub fn missing_arena() -> u64 {
+    let data = std.slice.new<u64>(2, 8)
+    data[0]
+}

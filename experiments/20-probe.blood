@@ -1,0 +1,8 @@
+namespace probe
+// Effects: a declared service requirement passes through a helper.
+pub fn at_epoch() -> bool needs { std.sys.Clock } {
+    std.sys.Clock.now() == 0
+}
+test "forward clock" {
+    provide { std.sys.Clock.Fixed } { assert at_epoch() }
+}

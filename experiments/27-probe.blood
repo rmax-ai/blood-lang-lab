@@ -1,0 +1,5 @@
+namespace probe
+// Concurrency: querying worker capacity requires Tasks.
+pub fn has_workers() -> bool {
+    std.tasks.Tasks.width() > 0
+}

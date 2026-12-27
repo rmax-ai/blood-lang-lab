@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "platform": "Darwin arm64",
+  "compiler": "blood 0.0.24 (store vintage #e480e909)",
+  "findings": [
+    {
+      "id": "01-linear",
+      "source": "experiments/01-linear.blood",
+      "question": "Can a linear ticket go unused?",
+      "prediction": "linear_not_consumed",
+      "observation": "linear_not_consumed",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "02-move",
+      "source": "experiments/02-move.blood",
+      "question": "Can a caller read a moved vector?",
+      "prediction": "use_after_move",
+      "observation": "use_after_move",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "03-effects",
+      "source": "experiments/03-effects.blood",
+      "question": "Can a function write without a Stdio provider?",
+      "prediction": "service_wiring",
+      "observation": "service_wiring",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "04-failure",
+      "source": "experiments/04-failure.blood",
+      "question": "Does propagation preserve the error offset?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "05-arena",
+      "source": "experiments/05-arena.blood",
+      "question": "Can a slice escape its arena?",
+      "prediction": "region_escape_return",
+      "observation": "region_escape_return",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "06-budget",
+      "source": "experiments/06-budget.blood",
+      "question": "Can a borrowed sum run with a zero heap budget?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "07-utf8",
+      "source": "experiments/07-utf8.blood",
+      "question": "Does decoding reject a truncated scalar?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "08-parallel",
+      "source": "experiments/08-parallel.blood",
+      "question": "Does pool map match sequential order?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "09-visibility",
+      "source": "experiments/09-visibility.blood",
+      "question": "Is a private function hidden across namespaces?",
+      "prediction": "unbound_name",
+      "observation": "unbound_name",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "10-diagnostic",
+      "source": "experiments/10-diagnostic.blood",
+      "question": "Does returning text as u64 identify the expression?",
+      "prediction": "type_mismatch",
+      "observation": "type_mismatch",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "11-probe",
+      "source": "experiments/11-probe.blood",
+      "question": "Can a caller borrow a prefix of its own vector?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "12-probe",
+      "source": "experiments/12-probe.blood",
+      "question": "Can a view of a local vector survive return?",
+      "prediction": "view_escapes",
+      "observation": "view_escapes",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "13-probe",
+      "source": "experiments/13-probe.blood",
+      "question": "Can a vector grow after its view's last read?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "14-probe",
+      "source": "experiments/14-probe.blood",
+      "question": "Can a vector grow while a slice remains live?",
+      "prediction": "live_view",
+      "observation": "live_view",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "15-probe",
+      "source": "experiments/15-probe.blood",
+      "question": "Can a read parameter be used to append an element?",
+      "prediction": "cannot_mutate_immutable_borrow",
+      "observation": "cannot_mutate_immutable_borrow",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "16-probe",
+      "source": "experiments/16-probe.blood",
+      "question": "Does a fixed clock supply time zero?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "17-probe",
+      "source": "experiments/17-probe.blood",
+      "question": "Can a needs row name a clock layer?",
+      "prediction": "effect_kind_mismatch",
+      "observation": "effect_kind_mismatch",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "18-probe",
+      "source": "experiments/18-probe.blood",
+      "question": "Can a local catch recover an offset without exposing failure?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "19-probe",
+      "source": "experiments/19-probe.blood",
+      "question": "Can an infallible function raise Malformed?",
+      "prediction": "unhandled_failure",
+      "observation": "unhandled_failure",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "20-probe",
+      "source": "experiments/20-probe.blood",
+      "question": "Does a helper inherit the caller's fixed clock?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "21-probe",
+      "source": "experiments/21-probe.blood",
+      "question": "Can a scalar read from arena storage survive teardown?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "22-probe",
+      "source": "experiments/22-probe.blood",
+      "question": "Can slicing an arena allocation let it escape?",
+      "prediction": "region_escape_return",
+      "observation": "region_escape_return",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "23-probe",
+      "source": "experiments/23-probe.blood",
+      "question": "Does an owned vector copy survive arena teardown?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "24-probe",
+      "source": "experiments/24-probe.blood",
+      "question": "Can slice allocation proceed without an arena?",
+      "prediction": "service_wiring",
+      "observation": "service_wiring",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "25-probe",
+      "source": "experiments/25-probe.blood",
+      "question": "Can a vector element change without heap allocation?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "26-probe",
+      "source": "experiments/26-probe.blood",
+      "question": "Does PoolTasks report positive parallelism?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "27-probe",
+      "source": "experiments/27-probe.blood",
+      "question": "Can code query pool width without Tasks?",
+      "prediction": "service_wiring",
+      "observation": "service_wiring",
+      "verdict": "Rejected by design"
+    },
+    {
+      "id": "28-probe",
+      "source": "experiments/28-probe.blood",
+      "question": "Does dynamic map process a partial final chunk in order?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "29-probe",
+      "source": "experiments/29-probe.blood",
+      "question": "Does joining a scoped task return its value?",
+      "prediction": "pass",
+      "observation": "pass",
+      "verdict": "Supported"
+    },
+    {
+      "id": "30-probe",
+      "source": "experiments/30-probe.blood",
+      "question": "Can a scope discard an unconsumed task handle?",
+      "prediction": "linear_not_consumed",
+      "observation": "linear_not_consumed",
+      "verdict": "Rejected by design"
+    }
+  ]
+}

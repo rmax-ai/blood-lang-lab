@@ -1,0 +1,9 @@
+namespace probe
+// Ownership: the last read ends the loan before growth.
+test "grow after last read" {
+    let data: Vec<u64> = [7, 8]
+    let part = data[0..1]
+    assert part[0] == 7
+    data.push(9)
+    assert data.len() == 3
+}

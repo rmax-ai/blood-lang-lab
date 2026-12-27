@@ -1,0 +1,8 @@
+namespace probe
+// Allocation: a subslice still depends on the arena.
+pub fn tail() -> [u64] {
+    provide { std.mem.Arena } {
+        let data = std.slice.new<u64>(4, 13)
+        data[1..4]
+    }
+}

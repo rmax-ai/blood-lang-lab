@@ -1,0 +1,68 @@
+{
+  "protocol": "blood-pilot-v1",
+  "inputs": {
+    "host": "macos-arm64",
+    "blood": "0.0.24",
+    "archive_sha256": "092cfc0b1a1b47b59e237d0ccf419a0c39ccc57e2f88b348fea947490574fac7",
+    "package.blood": "Package { name: \"probe\" }\n",
+    "src/probe.blood": "namespace probe\n",
+    "instruction": "Append the requested Blood function and at least one test to src/probe.blood. Return the complete file only."
+  },
+  "model": {
+    "id": "gpt-4.1-2025-04-14",
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 228,
+    "max_output_tokens_per_attempt": 2048
+  },
+  "scoring": {
+    "attempts": 2,
+    "first_compile": "First submission passes blood load . and blood check",
+    "correctness": "Final submission compiles and passes all public and private tests including the required test presence check",
+    "recovery": "Final correctness after a failed first compile",
+    "elapsed_ms": "Wall time from prompt delivery through final grading",
+    "tokens": "Sum of input and output tokens across attempts"
+  },
+  "contexts": {
+    "no_skill": [],
+    "upstream": [
+      "upstream"
+    ],
+    "workspace": [
+      "upstream",
+      "workspace"
+    ],
+    "evidence_enriched": [
+      "upstream",
+      "workspace",
+      "evidence"
+    ]
+  },
+  "cards": {
+    "upstream": {
+      "repo": "rmax-ai/agent-workspace",
+      "commit": "70fc510805093ae03222b76cde033fef9fe9112b",
+      "path": "plugins/blood/skills/blood/SKILL.md",
+      "sha256": "b22fc482ada9fb54ef9d093956fa849bf4adfc26bf70d534e3569c426fbe61de"
+    },
+    "workspace": {
+      "repo": "rmax-ai/agent-workspace",
+      "commit": "70fc510805093ae03222b76cde033fef9fe9112b",
+      "path": "plugins/blood/workspace-skills/blood/SKILL.md",
+      "sha256": "9ac8a9ffa656aa194a19ca24fdfa5d635ab181db5e9b66f55fda89c3b174860b"
+    },
+    "evidence": "Blood 0.0.24 on Darwin arm64 rejected reading a moved vector (02-move, use_after_move). A borrowed slice sum passed a zero heap allocation budget (06-budget). These observations cover those examples only."
+  },
+  "tasks": [
+    {
+      "id": "runs",
+      "prompt": "Implement priv fn runs(values: [u64]) -> u64. Count maximal contiguous groups of equal values. Empty input has zero groups.",
+      "grader": "runs-v1"
+    },
+    {
+      "id": "gap",
+      "prompt": "Implement priv fn gap(values: [u64]) -> u64. Return the largest absolute difference between adjacent elements. Return zero for fewer than two elements. Support the full u64 range.",
+      "grader": "gap-v1"
+    }
+  ]
+}

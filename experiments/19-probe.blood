@@ -1,0 +1,5 @@
+namespace probe
+// Effects: the signature omits the failure raised by the body.
+pub fn unchecked() -> u64 {
+    fail std.Malformed { at: 17 }
+}

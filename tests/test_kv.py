@@ -44,7 +44,7 @@ class Journal(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), b"P\ta\t1\nP\tb\t2\nP\ta\tthree words\nD\ta\n")
 
     def test_corruption(self):
-        for suffix in (b"P\ta\t2", b"\n", b"bad\n", b"D\tx\ty\n", b"\xff"):
+        for suffix in (b"P\ta\t2", b"\n", b"bad\n", b"P\ta\tzero\0byte\n", b"P\tb\t\n", b"D\tx\ty\n", b"\xff"):
             original = b"P\ta\t1\n" + suffix
             self.path.write_bytes(original)
             self.cli("get", "a", status=4)
@@ -57,3 +57,16 @@ class Journal(unittest.TestCase):
         self.assertFalse(self.path.exists())
         self.path.mkdir()
         self.cli("put", "x", "y", status=1)
+
+    def test_journal_limit(self):
+        full = b"D\ta\n" * 262144
+        self.path.write_bytes(full)
+        self.cli("put", "x", "y", status=1)
+        self.assertEqual(self.path.read_bytes(), full)
+
+    def test_symlink(self):
+        target = self.path.with_name("target")
+        target.write_bytes(b"P\ta\tb\n")
+        self.path.symlink_to(target)
+        self.cli("put", "a", "new", status=1)
+        self.assertEqual(target.read_bytes(), b"P\ta\tb\n")

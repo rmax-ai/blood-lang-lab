@@ -8,6 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from .extra_probes import EXTRA_PROBES, LOCATIONS
 from .findings import publish, registry
 from .fixtures import cases
 from .report import render
@@ -24,6 +25,7 @@ PROBES = [
     ("08-parallel", "Does pool map match sequential order?", "pass"),
     ("09-visibility", "Is a private function hidden across namespaces?", "unbound_name"),
     ("10-diagnostic", "Does returning text as u64 identify the expression?", "type_mismatch"),
+    *EXTRA_PROBES,
 ]
 
 
@@ -53,7 +55,8 @@ def blood(package, *args, allow_failure=False):
 
 def test(package):
     output = blood(package, "test").stdout
-    if not re.search(r"\bpassed=[1-9]\d*\b", output):
+    if (not re.search(r"\bpassed=[1-9]\d*\b", output)
+            or re.search(r"\bfailed=[1-9]\d*\b", output)):
         raise SystemExit(f"No passing tests:\n{output}")
 
 
@@ -72,11 +75,14 @@ def probe(key, question, expected):
             shutil.copy(ROOT / "experiments/internal.blood", src)
         result = blood(package, "load", ".", allow_failure=True)
         if result.returncode:
-            codes = re.findall(r"rejected (\w+):", result.stdout)
+            codes = re.findall(r"\brejected (\w+):", result.stdout)
             observed = ", ".join(codes) or "unexpected failure"
-            if result.returncode < 0 or "src/probe.blood:" not in result.stdout:
+            locations = re.findall(r"(?<![\w.-])src/probe\.blood:([1-9]\d*):([1-9]\d*)\b", result.stdout)
+            if result.returncode < 0 or not locations:
                 observed = "missing diagnostic location or crash"
-            if key == "10-diagnostic" and not at_expression(result.stdout):
+            elif key in LOCATIONS and tuple(map(int, locations[0])) != LOCATIONS[key]:
+                observed = "wrong location"
+            elif key == "10-diagnostic" and not at_expression(result.stdout):
                 observed = "wrong location"
         else:
             blood(package, "check")

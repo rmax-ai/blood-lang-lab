@@ -1,0 +1,7 @@
+namespace probe
+// Concurrency: scope exit cannot consume a forgotten linear handle.
+pub fn forget() needs { std.tasks.Tasks } {
+    scope {
+        let task = fork { 42u64 }
+    }
+}

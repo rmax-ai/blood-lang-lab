@@ -1,0 +1,9 @@
+namespace probe
+// Effects: handle a failure locally so the caller stays infallible.
+priv fn offset() -> u64 fails { std.Malformed } {
+    fail std.Malformed { at: 17 }
+}
+pub fn recover() -> u64 {
+    offset() catch { std.Malformed { at } => at }
+}
+test "recover offset" { assert recover() == 17 }

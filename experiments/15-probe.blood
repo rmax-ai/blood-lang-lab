@@ -1,0 +1,5 @@
+namespace probe
+// Ownership: a read parameter cannot grant write access.
+pub fn append(data: Vec<u64>) {
+    data.push(1)
+}

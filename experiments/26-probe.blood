@@ -1,0 +1,5 @@
+namespace probe
+// Concurrency: the pool advertises at least one worker.
+test "pool width" {
+    provide { std.tasks.PoolTasks } { assert std.tasks.Tasks.width() > 0 }
+}

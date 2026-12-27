@@ -1,0 +1,6 @@
+namespace probe
+// Ownership: a returned view would outlive the local vector.
+pub fn dangling() -> [u64] {
+    let data: Vec<u64> = [4, 5, 6]
+    data[0..2]
+}

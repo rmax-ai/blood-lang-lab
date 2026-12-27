@@ -1,0 +1,5 @@
+namespace probe
+// Effects: supply a deterministic clock at the test boundary.
+test "fixed time" {
+    provide { std.sys.Clock.Fixed } { assert std.sys.Clock.now() == 0 }
+}
