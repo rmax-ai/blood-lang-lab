@@ -56,6 +56,10 @@ def test(package):
         raise SystemExit(f"No passing tests:\n{output}")
 
 
+def at_expression(output):
+    return re.search(r"src/probe\.blood:2:30\b", output) is not None
+
+
 def probe(key, question, expected):
     with tempfile.TemporaryDirectory() as tmp:
         package = Path(tmp) / "probe"
@@ -71,7 +75,7 @@ def probe(key, question, expected):
             observed = ", ".join(codes) or "unexpected failure"
             if result.returncode < 0 or "src/probe.blood:" not in result.stdout:
                 observed = "missing diagnostic location or crash"
-            if key == "10-diagnostic" and "src/probe.blood:2:30" not in result.stdout:
+            if key == "10-diagnostic" and not at_expression(result.stdout):
                 observed = "wrong location"
         else:
             blood(package, "check")
