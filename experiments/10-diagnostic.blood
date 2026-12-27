@@ -1,0 +1,2 @@
+namespace probe
+pub fn wrong_type() -> u64 { "forty-two" }

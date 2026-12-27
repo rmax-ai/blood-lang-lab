@@ -1,0 +1,11 @@
+namespace probe
+pub fn require_positive(n: u64) -> u64 fails { std.Malformed } {
+    if n == 0 { fail std.Malformed { at: 9 } }
+    n
+}
+pub fn twice(n: u64) -> u64 fails { std.Malformed } { require_positive(n)? * 2 }
+test "propagate location through a second call" {
+    assert twice(3)? == 6
+    let at = twice(0) catch { std.Malformed { at } => at }
+    assert at == 9
+}

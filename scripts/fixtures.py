@@ -1,4 +1,4 @@
-"""Synthetic CLI fixtures. Define cases() returning a list of (name: str, stdin: bytes, stdout: bytes, exit_code: int)."""
+"""Synthetic byte-level acceptance cases for the log analyzer."""
 
 
 def cases() -> list[tuple[str, bytes, bytes, int]]:
@@ -23,6 +23,7 @@ def cases() -> list[tuple[str, bytes, bytes, int]]:
             0,
         ),
         ("long-line", b"INFO " + b"x" * 65537 + b"\n", info, 0),
+        ("over-limit", b"x" * (16 * 1024 * 1024 + 1), b"", 1),
         ("invalid-start", b"\xff\nINFO\n", b"", 2),
         ("invalid-message", b"WARN\nINFO bad\x80text\nERROR\n", b"", 2),
         ("truncated-utf8", b"INFO\n" * 14000 + b"ERROR \xe2\x82", b"", 2),

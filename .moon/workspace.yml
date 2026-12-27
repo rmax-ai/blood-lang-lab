@@ -1,0 +1,7 @@
+defaultProject: lab
+projects:
+  lab: .
+vcs:
+  defaultBranch: main
+  provider: github
+  sync: false

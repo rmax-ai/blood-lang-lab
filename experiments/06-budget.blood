@@ -1,0 +1,11 @@
+namespace probe
+@budget(max_heap_allocs: 0)
+priv fn sum(values: [u64]) -> u64 {
+    let total: u64 = 0
+    for v in values { total += v }
+    total
+}
+test "sum borrowed data without allocating" {
+    let data: [u64; 3] = [1, 2, 3]
+    assert sum(data) == 6
+}

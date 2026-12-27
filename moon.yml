@@ -1,0 +1,21 @@
+tasks:
+  doctor:
+    command: python3 -m scripts.lab doctor
+    options:
+      cache: false
+  quickcheck:
+    command: python3 -m scripts.lab quickcheck
+    options:
+      cache: false
+  check:
+    command: python3 -m scripts.lab check
+    options:
+      cache: false
+  verify:
+    command: python3 -m scripts.lab verify
+    options:
+      cache: false
+  report:
+    command: python3 -m scripts.lab report
+    options:
+      cache: false

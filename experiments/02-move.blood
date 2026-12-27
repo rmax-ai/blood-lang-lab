@@ -1,0 +1,7 @@
+namespace probe
+pub fn consume(move values: Vec<u64>) -> u64 { values.len() }
+pub fn reuse() -> u64 {
+    let values: Vec<u64> = [1, 2]
+    let n = consume(move values)
+    n + values.len()
+}

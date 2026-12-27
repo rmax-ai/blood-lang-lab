@@ -1,0 +1,8 @@
+namespace probe
+pub fn square(n: u64) -> u64 { n * n }
+test "parallel map preserves input order" {
+    let data: Vec<u64> = [7, 2, 5, 3, 9]
+    let out = provide { std.tasks.PoolTasks } { std.tasks.par_map(data, square) }
+    assert out.len() == data.len()
+    for i in 0..data.len() { assert out[i] == square(data[i]) }
+}

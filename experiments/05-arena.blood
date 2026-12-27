@@ -1,0 +1,4 @@
+namespace probe
+pub fn escape() -> [u64] {
+    provide { std.mem.Arena } { std.slice.new<u64>(3, 42) }
+}

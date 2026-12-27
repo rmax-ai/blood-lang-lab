@@ -1,0 +1,5 @@
+namespace probe
+pub linear struct Ticket { id: u64 }
+pub fn drop_ticket() {
+    let ticket = Ticket { id: 7 }
+}

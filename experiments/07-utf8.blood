@@ -1,0 +1,6 @@
+namespace probe
+test "reject a truncated scalar" {
+    let bytes: Vec<u8> = [65, 226, 130]
+    let text = std.text.from_utf8(bytes) catch { std.Malformed { .. } => "rejected" }
+    assert text == "rejected"
+}

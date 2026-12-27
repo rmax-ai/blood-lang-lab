@@ -1,0 +1,4 @@
+namespace probe
+pub fn emit() fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("missing provider")?
+}

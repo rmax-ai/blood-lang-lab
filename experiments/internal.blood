@@ -1,0 +1,2 @@
+namespace probe.internal
+priv fn secret() -> u64 { 42 }

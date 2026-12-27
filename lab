@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64) host=macos-arm64 ;;
+  Linux-x86_64) host=linux-x86_64 ;;
+  *) echo "Supported hosts: macOS arm64, Linux x86_64" >&2; exit 2 ;;
+esac
+profile="$PWD/toolchains/$host"
+if [ "${1:-}" = install ]; then
+  cd "$profile"
+  exec mise install
+fi
+PATH=$(cd "$profile" && mise exec -- printenv PATH)
+export PATH
+exec moon run "lab:${1:-verify}"

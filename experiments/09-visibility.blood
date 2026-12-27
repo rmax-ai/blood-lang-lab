@@ -1,0 +1,2 @@
+namespace probe
+pub fn reveal() -> u64 { probe.internal.secret() }
