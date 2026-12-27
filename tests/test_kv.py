@@ -70,3 +70,11 @@ class Journal(unittest.TestCase):
         self.path.symlink_to(target)
         self.cli("put", "a", "new", status=1)
         self.assertEqual(target.read_bytes(), b"P\ta\tb\n")
+
+    def test_utf8_byte_limits(self):
+        key = "é" * 64
+        value = "é" * 2048
+        self.cli("put", key, value)
+        self.cli("put", key + "x", value, status=2)
+        self.cli("put", key, value + "x", status=2)
+        self.cli("get", key, output=(value + "\n").encode())
