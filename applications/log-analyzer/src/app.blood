@@ -1,0 +1,44 @@
+namespace app
+
+/// Count severity tokens, keeping unfamiliar records visible.
+pub fn summarize(text: str) -> str {
+    let info: u64 = 0
+    let warn: u64 = 0
+    let error: u64 = 0
+    let unknown: u64 = 0
+    for line in text.lines() {
+        let token = ""
+        for c in line.chars() {
+            if std.text.is_whitespace(c) {
+                if token.len() > 0 { break }
+            } else {
+                token.push_char(c)
+                if token.len() > 5 { break }
+            }
+        }
+        match token {
+            "" => {},
+            "INFO" => { info += 1 },
+            "WARN" => { warn += 1 },
+            "ERROR" => { error += 1 },
+            _ => { unknown += 1 },
+        }
+    }
+    "info=$info warn=$warn error=$error unknown=$unknown\n"
+}
+
+/// Exit 1 for I/O failure and 2 for malformed UTF-8.
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let input = std.sys.Stdio.read_all_bytes(16777216)?
+        std.sys.Stdio.write_out(summarize(input.to_str()?))?
+        0
+    } catch {
+        std.sys.IoError { .. } => 1,
+        std.Malformed { .. } => 2,
+    }
+}
+
+test "count whole tokens only" {
+    assert summarize("WARN\ta\n INFOX\n\nERROR") == "info=0 warn=1 error=1 unknown=1\n"
+}
