@@ -28,7 +28,7 @@ class QuickcheckTests(unittest.TestCase):
         self.assertRegex(lines[12], r"^      - uses: jdx/mise-action@[0-9a-f]{40}$")
         self.assertEqual(lines, [
             "name: Linux x86-64 quickcheck",
-            "on: [push, pull_request]",
+            "on: [push, pull_request, workflow_dispatch]",
             "permissions:",
             "  contents: read",
             "jobs:",
